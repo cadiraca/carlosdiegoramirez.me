@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+function estimateReadingTime(body: string): number {
+  const words = body.split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+---
+
+<BaseLayout title="Blog — Carlos Diego Ramírez" description="Thoughts on SAP, software architecture, and building things.">
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-4xl font-bold text-gray-100 mb-2">Blog</h1>
+    <p class="text-gray-500 mb-10">Thoughts on SAP, software architecture, and building things.</p>
+
+    <div class="flex flex-col gap-5">
+      {posts.map((post) => (
+        <BlogCard
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.date}
+          tags={post.data.tags}
+          slug={post.id}
+          readingTime={estimateReadingTime(post.body || '')}
+        />
+      ))}
+    </div>
+
+    {posts.length === 0 && (
+      <p class="text-gray-500 text-center py-10">No posts yet. Check back soon!</p>
+    )}
+  </section>
+</BaseLayout>

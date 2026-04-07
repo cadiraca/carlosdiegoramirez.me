@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  url?: string;
+  tags: string[];
+}
+
+const { name, description, url, tags } = Astro.props;
+---
+
+<div class="bg-gray-900 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors group">
+  <div class="flex items-start justify-between mb-3">
+    <h3 class="text-lg font-semibold text-gray-100 group-hover:text-blue-400 transition-colors">
+      {url ? (
+        <a href={url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+          {name}
+        </a>
+      ) : (
+        name
+      )}
+    </h3>
+    {url && (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-gray-600 hover:text-gray-400 transition-colors flex-shrink-0 ml-2"
+        aria-label={`Visit ${name}`}
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    )}
+  </div>
+  <p class="text-gray-400 text-sm mb-4 leading-relaxed">{description}</p>
+  <div class="flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-gray-800 text-gray-400 border border-gray-700">
+        {tag}
+      </span>
+    ))}
+  </div>
+</div>
