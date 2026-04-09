@@ -1,0 +1,133 @@
+---
+import Nav from '../components/Nav.astro';
+import CounterpartHero from '../components/counterpart/CounterpartHero.astro';
+import CounterpartProblem from '../components/counterpart/CounterpartProblem.astro';
+import CounterpartSolution from '../components/counterpart/CounterpartSolution.astro';
+import CounterpartHowItWorks from '../components/counterpart/CounterpartHowItWorks.astro';
+import CounterpartAgentVision from '../components/counterpart/CounterpartAgentVision.astro';
+import CounterpartFeatures from '../components/counterpart/CounterpartFeatures.astro';
+import CounterpartNumbers from '../components/counterpart/CounterpartNumbers.astro';
+import CounterpartCTA from '../components/counterpart/CounterpartCTA.astro';
+import '../styles/global.css';
+
+const title = 'SAP Project Counterpart — AI for the Client Side';
+const description = 'AI made consultants 10× faster. The Counterpart solves the other side — helping clients digest, validate, and approve SAP project documents in hours, not weeks.';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://carlosdiegoramirez.me/counterpart" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!-- Counterpart page styles -->
+    <style>
+      body {
+        background-color: #030712;
+        color: #f3f4f6;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Scroll reveal base state */
+      .cp-scroll-reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .cp-scroll-reveal.cp-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stagger children of revealed parents */
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(1) { transition-delay: 0.05s; }
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(2) { transition-delay: 0.10s; }
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(3) { transition-delay: 0.15s; }
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(4) { transition-delay: 0.20s; }
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(5) { transition-delay: 0.25s; }
+      .cp-scroll-reveal.cp-visible .cp-feature-card:nth-child(6) { transition-delay: 0.30s; }
+    </style>
+  </head>
+
+  <body>
+    <!-- Shared nav (shows current page as active) -->
+    <Nav />
+
+    <main class="pt-16">
+      <CounterpartHero />
+      <CounterpartProblem />
+      <CounterpartSolution />
+      <CounterpartHowItWorks />
+      <CounterpartAgentVision />
+      <CounterpartFeatures />
+      <CounterpartNumbers />
+      <CounterpartCTA />
+    </main>
+
+    <!-- Counterpart footer -->
+    <footer class="border-t border-gray-800 mt-0">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <p class="text-gray-400 text-sm font-medium">
+              SAP Project Counterpart
+            </p>
+            <p class="text-gray-600 text-sm mt-0.5">
+              A vision by <a href="/" class="text-gray-500 hover:text-gray-300 transition-colors">Carlos Diego Ramírez</a> &amp; King Charly 👑
+            </p>
+          </div>
+          <div class="flex items-center gap-6 text-sm">
+            <a href="/" class="text-gray-500 hover:text-gray-300 transition-colors">
+              ← Main Site
+            </a>
+            <a href="#problem" class="text-gray-500 hover:text-gray-300 transition-colors">
+              The Problem
+            </a>
+            <a href="#cta" class="text-gray-500 hover:text-gray-300 transition-colors">
+              Early Access
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll reveal observer -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('cp-visible');
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -40px 0px',
+        }
+      );
+
+      document.querySelectorAll('.cp-scroll-reveal').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

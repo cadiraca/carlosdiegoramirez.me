@@ -1,0 +1,281 @@
+---
+---
+
+<section id="cta" class="relative py-24 px-4 overflow-hidden">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent"></div>
+
+  <!-- Background gradient -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse at bottom center, rgba(37,99,235,0.08) 0%, transparent 70%);"></div>
+  </div>
+
+  <div class="max-w-2xl mx-auto text-center cp-scroll-reveal">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+      Early Access
+    </div>
+
+    <h2 class="text-4xl sm:text-5xl font-bold text-gray-100 mb-4">
+      Want Early Access?
+    </h2>
+    <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+      SAP Project Counterpart is in active development. If you're a client-side executive, project manager, or consultant who wants to be first in line — leave your email.
+    </p>
+
+    <!-- Email form -->
+    <form id="cp-early-access-form" class="cp-cta-form" novalidate>
+      <div class="cp-form-row">
+        <input
+          id="cp-email-input"
+          type="email"
+          placeholder="your@company.com"
+          required
+          class="cp-email-input"
+          autocomplete="email"
+        />
+        <button type="submit" class="cp-submit-btn">
+          <span id="cp-btn-text">Request Access</span>
+          <svg id="cp-btn-arrow" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+          <svg id="cp-btn-spinner" class="w-4 h-4 hidden animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="cp-form-note">No spam. No commitment. Just first access when we launch.</p>
+    </form>
+
+    <!-- Success toast (hidden by default) -->
+    <div id="cp-toast" class="cp-toast cp-toast-hidden" role="alert">
+      <div class="cp-toast-icon">✅</div>
+      <div>
+        <div class="cp-toast-title">You're on the list!</div>
+        <div class="cp-toast-sub" id="cp-toast-email"></div>
+      </div>
+    </div>
+
+    <!-- Already signed up state -->
+    <div id="cp-already-signed" class="hidden mt-4 text-sm text-emerald-400">
+      ✅ You're already on the list! We'll be in touch.
+    </div>
+
+    <!-- Stats row -->
+    <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="cp-cta-stat">
+        <div class="cp-cta-stat-num">Free</div>
+        <div class="cp-cta-stat-label">during early access</div>
+      </div>
+      <div class="cp-cta-stat">
+        <div class="cp-cta-stat-num">SAP</div>
+        <div class="cp-cta-stat-label">project specialists only</div>
+      </div>
+      <div class="cp-cta-stat">
+        <div class="cp-cta-stat-num">2027</div>
+        <div class="cp-cta-stat-label">ECC deadline — no time to waste</div>
+      </div>
+    </div>
+
+    <!-- Back to main site -->
+    <div class="mt-12 pt-8 border-t border-gray-800">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-300 text-sm transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
+        </svg>
+        Back to carlosdiegoramirez.me
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('cp-early-access-form') as HTMLFormElement;
+  const emailInput = document.getElementById('cp-email-input') as HTMLInputElement;
+  const toast = document.getElementById('cp-toast') as HTMLElement;
+  const toastEmail = document.getElementById('cp-toast-email') as HTMLElement;
+  const alreadySigned = document.getElementById('cp-already-signed') as HTMLElement;
+  const btnText = document.getElementById('cp-btn-text') as HTMLElement;
+  const btnArrow = document.getElementById('cp-btn-arrow') as HTMLElement;
+  const btnSpinner = document.getElementById('cp-btn-spinner') as HTMLElement;
+
+  // Check if already signed up
+  const existing = localStorage.getItem('cp_early_access_email');
+  if (existing) {
+    form.classList.add('hidden');
+    alreadySigned.classList.remove('hidden');
+  }
+
+  function showToast(email: string) {
+    toastEmail.textContent = `We'll reach out to ${email} when we launch.`;
+    toast.classList.remove('cp-toast-hidden');
+    toast.classList.add('cp-toast-visible');
+    setTimeout(() => {
+      toast.classList.remove('cp-toast-visible');
+      toast.classList.add('cp-toast-exit');
+    }, 5000);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email || !email.includes('@')) {
+      emailInput.classList.add('cp-input-error');
+      emailInput.focus();
+      return;
+    }
+    emailInput.classList.remove('cp-input-error');
+
+    // Simulate async
+    btnText.textContent = 'Sending...';
+    btnArrow.classList.add('hidden');
+    btnSpinner.classList.remove('hidden');
+
+    await new Promise(r => setTimeout(r, 800));
+
+    // Store to localStorage
+    const signups: string[] = JSON.parse(localStorage.getItem('cp_early_access_list') || '[]');
+    if (!signups.includes(email)) {
+      signups.push(email);
+      localStorage.setItem('cp_early_access_list', JSON.stringify(signups));
+    }
+    localStorage.setItem('cp_early_access_email', email);
+
+    // Reset button state
+    btnText.textContent = 'Request Access';
+    btnArrow.classList.remove('hidden');
+    btnSpinner.classList.add('hidden');
+
+    // Hide form, show success
+    form.classList.add('hidden');
+    alreadySigned.classList.remove('hidden');
+    showToast(email);
+  });
+
+  emailInput.addEventListener('input', () => {
+    emailInput.classList.remove('cp-input-error');
+  });
+</script>
+
+<style>
+  .cp-cta-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .cp-form-row {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
+    gap: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(75,85,99,0.5);
+    background: rgba(17,24,39,0.8);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .cp-form-row:focus-within {
+    border-color: rgba(96,165,250,0.5);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  }
+
+  .cp-email-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+    color: #f3f4f6;
+    min-width: 0;
+  }
+  .cp-email-input::placeholder { color: #4b5563; }
+  .cp-email-input.cp-input-error { color: #f87171; }
+
+  .cp-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.25rem;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .cp-submit-btn:hover { background: #3b82f6; }
+  .cp-submit-btn:active { background: #1d4ed8; }
+
+  .cp-form-note {
+    font-size: 0.75rem;
+    color: #4b5563;
+  }
+
+  /* Toast */
+  .cp-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgba(6,78,59,0.2);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 12px;
+    text-align: left;
+    margin-top: 1rem;
+    max-width: 400px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.3s ease;
+  }
+  .cp-toast-hidden { display: none; }
+  .cp-toast-visible {
+    display: flex;
+    animation: cp-toast-in 0.3s ease;
+  }
+  .cp-toast-exit {
+    animation: cp-toast-out 0.3s ease forwards;
+  }
+  @keyframes cp-toast-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes cp-toast-out {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-10px); }
+  }
+
+  .cp-toast-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .cp-toast-title { font-weight: 700; color: #34d399; font-size: 0.9rem; }
+  .cp-toast-sub   { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
+
+  /* CTA stats */
+  .cp-cta-stat {
+    padding: 1rem;
+    background: rgba(17,24,39,0.5);
+    border: 1px solid rgba(55,65,81,0.4);
+    border-radius: 10px;
+    text-align: center;
+  }
+  .cp-cta-stat-num {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #f3f4f6;
+    margin-bottom: 0.25rem;
+  }
+  .cp-cta-stat-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+</style>

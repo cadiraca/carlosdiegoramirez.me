@@ -1,0 +1,262 @@
+---
+---
+
+<section id="problem" class="relative py-24 px-4 overflow-hidden">
+  <!-- Section divider gradient -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
+
+  <div class="max-w-5xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16 cp-scroll-reveal">
+      <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-widest text-red-400 bg-red-400/10 border border-red-400/20 rounded-full mb-4">The Problem</span>
+      <h2 class="text-4xl sm:text-5xl font-bold text-gray-100 mb-4">
+        AI Created a New Bottleneck
+      </h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Consultants can now generate in hours what used to take days. But the approval side didn't get any faster.
+      </p>
+    </div>
+
+    <!-- Flow diagram: Consultant → Documents → Client -->
+    <div class="cp-scroll-reveal mb-16">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
+        <!-- Consultant node -->
+        <div class="cp-flow-node cp-flow-node-blue">
+          <div class="cp-flow-node-icon">
+            <svg viewBox="0 0 48 48" fill="none" class="w-10 h-10">
+              <circle cx="24" cy="16" r="9" stroke="#60a5fa" stroke-width="2.5"/>
+              <path d="M8 44c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-100 text-base mt-3">Consultant</h3>
+          <div class="cp-flow-badge cp-badge-blue">+ SAP Companion AI</div>
+          <div class="cp-flow-stat cp-stat-blue">
+            <strong>10×</strong> faster output
+          </div>
+        </div>
+
+        <!-- Arrow + document flood -->
+        <div class="cp-flow-connector cp-connector-mid">
+          <div class="cp-arrow-line"></div>
+          <div class="cp-doc-flood">
+            <div class="cp-flood-doc" style="animation-delay: 0s">📄</div>
+            <div class="cp-flood-doc" style="animation-delay: 0.4s">📄</div>
+            <div class="cp-flood-doc" style="animation-delay: 0.8s">📄</div>
+            <div class="cp-flood-doc" style="animation-delay: 1.2s">📄</div>
+            <div class="cp-flood-doc" style="animation-delay: 1.6s">📄</div>
+          </div>
+          <div class="cp-flood-label">
+            <span class="text-amber-400 text-xs font-bold">DOCUMENT FLOOD</span>
+          </div>
+        </div>
+
+        <!-- Bottleneck wedge -->
+        <div class="cp-flow-node cp-flow-node-red">
+          <div class="cp-flow-node-icon">
+            <svg viewBox="0 0 48 48" fill="none" class="w-10 h-10">
+              <path d="M24 8v16M24 32h.02M10 42h28a4 4 0 003.46-6L27.46 10a4 4 0 00-6.92 0L6.54 36A4 4 0 0010 42z" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-100 text-base mt-3">The Bottleneck</h3>
+          <div class="cp-flow-badge cp-badge-red">Manual Approval</div>
+          <div class="cp-flow-stat cp-stat-red">
+            <strong>2–6</strong> weeks delay
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="cp-flow-connector cp-connector-right">
+          <div class="cp-arrow-line"></div>
+        </div>
+
+        <!-- Client node -->
+        <div class="cp-flow-node cp-flow-node-amber">
+          <div class="cp-flow-node-icon">
+            <svg viewBox="0 0 48 48" fill="none" class="w-10 h-10">
+              <rect x="8" y="10" width="32" height="24" rx="3" stroke="#fbbf24" stroke-width="2.5"/>
+              <path d="M16 20h16M16 27h10" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M36 34l4 4M44 44l-4-4" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-100 text-base mt-3">Client Team</h3>
+          <div class="cp-flow-badge cp-badge-amber">No AI Tools</div>
+          <div class="cp-flow-stat cp-stat-amber">
+            <strong>Drowning</strong> in docs
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 cp-scroll-reveal">
+      <div class="cp-stat-card cp-stat-card-red">
+        <div class="cp-stat-number text-red-400">70%</div>
+        <p class="cp-stat-desc">of digital transformations fail to meet objectives</p>
+        <span class="cp-stat-source">McKinsey & Company</span>
+      </div>
+      <div class="cp-stat-card cp-stat-card-amber">
+        <div class="cp-stat-number text-amber-400">8%</div>
+        <p class="cp-stat-desc">of S/4HANA migrations finish on schedule</p>
+        <span class="cp-stat-source">SAP Migration Reports</span>
+      </div>
+      <div class="cp-stat-card cp-stat-card-blue">
+        <div class="cp-stat-number text-blue-400">2–6</div>
+        <p class="cp-stat-desc">weeks for approval cycles vs. hours to generate</p>
+        <span class="cp-stat-source">Project Delivery Analysis</span>
+      </div>
+      <div class="cp-stat-card cp-stat-card-purple">
+        <div class="cp-stat-number text-purple-400">49%</div>
+        <p class="cp-stat-desc">of orgs do little or no process re-engineering during migration</p>
+        <span class="cp-stat-source">SAP Industry Survey</span>
+      </div>
+      <div class="cp-stat-card cp-stat-card-amber">
+        <div class="cp-stat-number text-amber-400">25–35%</div>
+        <p class="cp-stat-desc">of project effort in Explore phase — least AI tooling exists for clients</p>
+        <span class="cp-stat-source">SAP Activate Analysis</span>
+      </div>
+      <div class="cp-stat-card cp-stat-card-red">
+        <div class="cp-stat-number text-red-400">39%</div>
+        <p class="cp-stat-desc">of SAP's 35,000 ECC customers hadn't migrated as of Q4 2024</p>
+        <span class="cp-stat-source">SAP Q4 2024 Report</span>
+      </div>
+    </div>
+
+    <!-- ECC deadline callout -->
+    <div class="cp-scroll-reveal mt-8 p-5 rounded-xl border border-amber-500/30 bg-amber-500/5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+      <div class="text-3xl flex-shrink-0">⏰</div>
+      <div>
+        <p class="text-amber-300 font-bold">SAP ECC end of mainstream maintenance: December 31, 2027</p>
+        <p class="text-gray-400 text-sm mt-1">The clock is ticking. Every week lost in approval cycles is a week closer to going unsupported. The $200B+ SAP migration market can't afford slow approvals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cp-flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: rgba(17, 24, 39, 0.8);
+    border-radius: 16px;
+    text-align: center;
+    min-width: 160px;
+    gap: 0.25rem;
+  }
+  .cp-flow-node-blue { border: 1px solid rgba(96, 165, 250, 0.3); }
+  .cp-flow-node-red  { border: 1px solid rgba(248, 113, 113, 0.3); }
+  .cp-flow-node-amber { border: 1px solid rgba(251, 191, 36, 0.3); }
+
+  .cp-flow-node-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cp-flow-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+  .cp-badge-blue   { background: rgba(37,99,235,0.15); color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+  .cp-badge-red    { background: rgba(185,28,28,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+  .cp-badge-amber  { background: rgba(146,64,14,0.2);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+
+  .cp-flow-stat {
+    font-size: 0.8rem;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .cp-stat-blue  { background: rgba(37,99,235,0.1); color: #93c5fd; }
+  .cp-stat-red   { background: rgba(185,28,28,0.1); color: #fca5a5; }
+  .cp-stat-amber { background: rgba(146,64,14,0.1); color: #fcd34d; }
+
+  .cp-flow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0.75rem;
+  }
+  @media (max-width: 767px) {
+    .cp-flow-connector { padding: 0.5rem 0; transform: rotate(90deg); }
+  }
+  .cp-arrow-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4b5563, transparent);
+    position: relative;
+  }
+  .cp-arrow-line::after {
+    content: '›';
+    position: absolute;
+    right: -4px;
+    top: -10px;
+    color: #6b7280;
+    font-size: 20px;
+  }
+  .cp-connector-mid {
+    gap: 4px;
+  }
+  .cp-doc-flood {
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+    width: 60px;
+    height: 20px;
+    position: relative;
+  }
+  .cp-flood-doc {
+    position: absolute;
+    animation: flood-doc 2s linear infinite;
+    font-size: 0.9rem;
+    left: -20px;
+    opacity: 0;
+  }
+  @keyframes flood-doc {
+    0%   { left: -10px; opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { left: 65px; opacity: 0; }
+  }
+  .cp-flood-label { margin-top: 2px; }
+
+  /* Stat cards */
+  .cp-stat-card {
+    background: rgba(17, 24, 39, 0.6);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .cp-stat-card:hover { transform: translateY(-2px); }
+  .cp-stat-card-red:hover   { border-color: rgba(248,113,113,0.4); }
+  .cp-stat-card-amber:hover { border-color: rgba(251,191,36,0.4); }
+  .cp-stat-card-blue:hover  { border-color: rgba(96,165,250,0.4); }
+  .cp-stat-card-purple:hover { border-color: rgba(167,139,250,0.4); }
+
+  .cp-stat-number {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .cp-stat-desc {
+    color: #d1d5db;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .cp-stat-source {
+    display: block;
+    color: #6b7280;
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+</style>

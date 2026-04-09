@@ -6,6 +6,7 @@ const links = [
   { href: '/#projects', label: 'Projects' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
+  { href: '/counterpart', label: 'Counterpart', badge: true },
 ];
 ---
 
@@ -23,13 +24,16 @@ const links = [
           <a
             href={link.href}
             class:list={[
-              'text-sm font-medium transition-colors',
+              'text-sm font-medium transition-colors relative',
               currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
                 ? 'text-blue-400'
                 : 'text-gray-400 hover:text-gray-100',
             ]}
           >
             {link.label}
+            {link.badge && (
+              <span class="absolute -top-2.5 -right-3.5 px-1 py-0.5 text-[9px] font-bold bg-blue-600 text-white rounded-full leading-none">NEW</span>
+            )}
           </a>
         ))}
       </div>
